@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll Sites · Giorgi Khuchua</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#101111;color:#faf9f5;font:16px Arial,sans-serif;width:min(92%,1560px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:25px 0;font-size:14px}
+header{border-bottom:1px solid #373737}
+b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#d6ff63;margin-right:9px}
+h1{font-size:clamp(48px,7vw,115px);margin:0;letter-spacing:-.07em;font-weight:500}
+nav{padding:4vw 0 3vw}
+button{background:transparent;border:1px solid #555;color:white;padding:11px 20px;border-radius:30px;cursor:pointer;font-size:15px}
+button[aria-pressed=true],button:hover{background:#d6ff63;color:#111;border-color:#d6ff63}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:35px 18px;margin-bottom:60px}
+a{color:inherit;text-decoration:none}a div{overflow:hidden;border-radius:12px;margin-bottom:14px;background:#222}
+img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+a:hover img{transform:scale(1.04)}strong{font-size:19px;letter-spacing:-.03em;font-weight:500}
+small{float:right;color:#bcc0b6;line-height:22px}footer{border-top:1px solid #373737;color:#bbb}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){main{grid-template-columns:1fr}nav{padding:32px 0 20px;gap:20px}header{font-size:12px}}
+</style>
+<header><b>Giorgi Khuchua</b><span>Sites by MotionSites</span></header>
+<nav><h1>Scroll Sites</h1><div>
+<button aria-pressed="true">All</button>
+<button aria-pressed="false">Walk-In</button>
+<button aria-pressed="false">3D</button>
+</div></nav>
+<main><a href="./bakery-tour/index.html" data-type="Walk-In">
+    <div><img alt="" src="./bakery-tour/docs/cover.jpg"></div>
+    <strong>Bakery Tour</strong><small>Walk-In ↗</small></a>
+<a href="./gym-flythrough/index.html" data-type="Walk-In">
+    <div><img alt="" src="./gym-flythrough/docs/cover.jpg"></div>
+    <strong>Gym Flythrough</strong><small>Walk-In ↗</small></a>
+<a href="./ghost-gallery/index.html" data-type="Walk-In">
+    <div><img alt="" src="./ghost-gallery/docs/cover.jpg"></div>
+    <strong>Ghost Gallery</strong><small>Walk-In ↗</small></a>
+<a href="./chaverse-tea-house/index.html" data-type="Walk-In">
+    <div><img alt="" src="./chaverse-tea-house/docs/cover.jpg"></div>
+    <strong>Chaverse Tea House</strong><small>Walk-In ↗</small></a>
+<a href="./barbershop-walk-in/index.html" data-type="Walk-In">
+    <div><img alt="" src="./barbershop-walk-in/docs/cover.jpg"></div>
+    <strong>Barbershop Walk-In</strong><small>Walk-In ↗</small></a>
+<a href="./alpine-tower-ride/index.html" data-type="Walk-In">
+    <div><img alt="" src="./alpine-tower-ride/docs/cover.jpg"></div>
+    <strong>Alpine Tower Ride</strong><small>Walk-In ↗</small></a>
+<a href="./climbing-gym/index.html" data-type="Walk-In">
+    <div><img alt="" src="./climbing-gym/docs/cover.jpg"></div>
+    <strong>Climbing Gym</strong><small>Walk-In ↗</small></a>
+<a href="./big-wave-rider/index.html" data-type="3D">
+    <div><img alt="" src="./big-wave-rider/docs/cover.jpg"></div>
+    <strong>Big Wave Rider</strong><small>3D ↗</small></a>
+<a href="./hot-sauce/index.html" data-type="3D">
+    <div><img alt="" src="./hot-sauce/docs/cover.jpg"></div>
+    <strong>Hot Sauce</strong><small>3D ↗</small></a>
+<a href="./auvane-hearing-aids/index.html" data-type="3D">
+    <div><img alt="" src="./auvane-hearing-aids/docs/cover.jpg"></div>
+    <strong>Auvane Hearing Aids</strong><small>3D ↗</small></a>
+<a href="./blood-lab/index.html" data-type="3D">
+    <div><img alt="" src="./blood-lab/docs/cover.jpg"></div>
+    <strong>Blood Lab</strong><small>3D ↗</small></a>
+<a href="./vhs-archive/index.html" data-type="3D">
+    <div><img alt="" src="./vhs-archive/docs/cover.jpg"></div>
+    <strong>VHS Archive</strong><small>3D ↗</small></a>
+<a href="./feather-atlas/index.html" data-type="3D">
+    <div><img alt="" src="./feather-atlas/docs/cover.jpg"></div>
+    <strong>Feather Atlas</strong><small>3D ↗</small></a>
+<a href="./glass-ornaments/index.html" data-type="3D">
+    <div><img alt="" src="./glass-ornaments/docs/cover.jpg"></div>
+    <strong>Glass Ornaments</strong><small>3D ↗</small></a>
+<a href="./future-fashion/index.html" data-type="3D">
+    <div><img alt="" src="./future-fashion/docs/cover.jpg"></div>
+    <strong>Future Fashion</strong><small>3D ↗</small></a></main>
+<footer>Powered by Giorgi Khuchua<span>© 2026 MotionSites · MIT</span></footer>
+<script>
+const filters = document.querySelectorAll('button');
+for (const button of filters) {
+  button.onclick = () => {
+    for (const other of filters) other.setAttribute('aria-pressed', other === button);
+    for (const card of document.querySelectorAll('main a')) {
+      card.hidden = button.textContent !== 'All' && button.textContent !== card.dataset.type;
+    }
+  };
+}
+</script></html>
