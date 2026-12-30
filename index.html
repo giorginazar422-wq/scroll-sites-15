@@ -18,15 +18,23 @@ img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:tran
 a:hover img{transform:scale(1.04)}strong{font-size:19px;letter-spacing:-.03em;font-weight:500}
 small{float:right;color:#bcc0b6;line-height:22px}footer{border-top:1px solid #373737;color:#bbb}
 @media(max-width:1000px){main{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){main{grid-template-columns:1fr}nav{padding:32px 0 20px;gap:20px}header{font-size:12px}}
+@media(max-width:680px){main{grid-template-columns:1fr}nav div{display:flex;flex-wrap:wrap;gap:5px}button{padding:10px 12px}small{font-size:12px}strong{font-size:17px}nav{padding:32px 0 20px;gap:20px}header{font-size:12px}}
 </style>
 <header><b>Giorgi Khuchua</b><span>Sites by MotionSites</span></header>
 <nav><h1>Scroll Sites</h1><div>
 <button aria-pressed="true">All</button>
 <button aria-pressed="false">Walk-In</button>
 <button aria-pressed="false">3D</button>
+<button aria-pressed="false">Interactive</button>
 </div></nav>
-<main><a href="./bakery-tour/index.html" data-type="Walk-In">
+<main>
+<a href="./liquid-ripple-agency/index.html" data-type="Interactive">
+    <div><img alt="" src="./liquid-ripple-agency/docs/cover.jpg"></div>
+    <strong>Liquid Ripple Agency</strong><small>Interactive ↗</small></a>
+<a href="./pregap-cd-shop/index.html" data-type="Interactive">
+    <div><img alt="" src="./pregap-cd-shop/docs/cover.jpg"></div>
+    <strong>Pregap CD Shop</strong><small>Interactive ↗</small></a>
+<a href="./bakery-tour/index.html" data-type="Walk-In">
     <div><img alt="" src="./bakery-tour/docs/cover.jpg"></div>
     <strong>Bakery Tour</strong><small>Walk-In ↗</small></a>
 <a href="./gym-flythrough/index.html" data-type="Walk-In">
