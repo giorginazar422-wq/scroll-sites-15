@@ -1,0 +1,50 @@
+name: Import MotionSites demos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import pinned copies and original licenses
+        run: |
+          set -euo pipefail
+          while read -r project revision; do
+            if test -d "$project"; then continue; fi
+            echo "Importing $project"
+            curl -fsSL --retry 3 "https://codeload.github.com/Motionsites-AI/$project/tar.gz/$revision" -o "$RUNNER_TEMP/demo.tar.gz"
+            mkdir "$project"
+            tar -xzf "$RUNNER_TEMP/demo.tar.gz" --strip-components=1 -C "$project"
+            test -s "$project/index.html"
+            test -s "$project/LICENSE"
+            test -s "$project/docs/cover.jpg"
+            git add -f -- "$project"
+          done <<'DEMOS'
+          bakery-tour 4aadc87bd9a54e5f13eb02d376905011efb05994
+          gym-flythrough 5dfeeb98fbf424c64546d0823dabda897e9e6740
+          ghost-gallery 80219801b83ec3cc9830355b12f770c7c5eabee1
+          chaverse-tea-house 527fb53b3a0a7026595f826ba343da426adb12c9
+          barbershop-walk-in 1453e922a260a88074e54e22687bacdd17c85288
+          alpine-tower-ride 7283a400bfe77b12d9c65e9b7e58ccd1802c8b2d
+          climbing-gym 1922eca4823791d238a07346d89c1322582742df
+          big-wave-rider 6194501554d2bb73274893408f0d715a6a31c6c5
+          hot-sauce 190fd40d23155afe74c4ec6f51a4b448a183e773
+          auvane-hearing-aids d8800a55f0378ad717455afd145d99360e43d251
+          blood-lab 32207bdbb7cb62490316eb2f98a7772971d497f0
+          vhs-archive 3ae2b9dc710a4905a0403e3b38b4d14dc89264fe
+          feather-atlas c1dba1a78ea7512e526175f68b14f7a486714fd1
+          glass-ornaments 2c6ce77dd6c255155708c7cee18446485e94f351
+          future-fashion a5455fb10622012055ca88a1682dff2884872d79
+          DEMOS
+          touch .nojekyll
+          git add .nojekyll
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add 15 MotionSites demos with original assets and MIT licenses'
+          git push origin HEAD:main
