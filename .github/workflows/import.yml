@@ -40,11 +40,13 @@ jobs:
           feather-atlas c1dba1a78ea7512e526175f68b14f7a486714fd1
           glass-ornaments 2c6ce77dd6c255155708c7cee18446485e94f351
           future-fashion a5455fb10622012055ca88a1682dff2884872d79
+          liquid-ripple-agency 53d65faca5789113d71f87f42029d46e7383a026
+          pregap-cd-shop 335f29d1d2471db6587ac4dff37d5edde961beaa
           DEMOS
           touch .nojekyll
           git add .nojekyll
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Add 15 MotionSites demos with original assets and MIT licenses'
+          git commit -m 'Import MotionSites demos with original assets and MIT licenses'
           git push origin HEAD:main
